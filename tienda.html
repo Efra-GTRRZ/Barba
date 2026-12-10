@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIENDA | LA BARBA.COM — Productos de Lujo & Gift Cards</title>
+    
+    <!-- Tipografías de Lujo: Cinzel (Editorial/Clásica) + Plus Jakarta Sans (Moderna/Limpia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#08080A',
+                        charcoal: '#101014',
+                        gold: {
+                            light: '#F3D999',
+                            DEFAULT: '#D4AF37',
+                            dark: '#9E7B1C',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo oscuro con texturas etéreas y grano sutil */
+        body {
+            background-color: #08080A;
+            color: #F4F4F6;
+            overflow-x: hidden;
+        }
+
+        .ethereal-bg {
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 85% 55%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 50% 90%, rgba(212, 175, 55, 0.05) 0%, transparent 45%);
+        }
+
+        /* Textura de ruido/grano cinematográfico sutil */
+        .noise-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Degradado metálico dorado para textos y bordes */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F3D999 0%, #D4AF37 50%, #9E7B1C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .border-gold-subtle {
+            border-color: rgba(212, 175, 55, 0.22);
+        }
+
+        .card-luxury {
+            background: linear-gradient(180deg, rgba(22, 22, 28, 0.75) 0%, rgba(12, 12, 15, 0.92) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.18);
+            transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card-luxury:hover {
+            border-color: rgba(212, 175, 55, 0.65);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -15px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Pulso sutil del botón flotante de WhatsApp */
+        @keyframes pulse-gold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); }
+            50% { box-shadow: 0 0 0 14px rgba(212, 175, 55, 0); }
+        }
+
+        .whatsapp-float {
+            animation: pulse-gold 2.8s infinite;
+        }
+    </style>
+</head>
+<body class="ethereal-bg font-sans antialiased selection:bg-gold selection:text-black">
+
+    <!-- Textura etérea sutil en toda la pantalla -->
+    <div class="noise-overlay"></div>
+
+    <!-- NAVEGACIÓN PRINCIPAL (3 SECCIONES: INICIO, TIENDA, CITAS) -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-obsidian/80 backdrop-blur-md border-b border-gold-subtle">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Logo enlazado a la página principal -->
+            <a href="site_package_index.html" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-black transition-colors duration-300">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"/>
+                    </svg>
+                </div>
+                <span class="font-serif text-xl md:text-2xl font-bold tracking-[0.2em] text-white">
+                    LA BARBA<span class="text-gold">.COM</span>
+                </span>
+            </a>
+
+            <!-- Menú Desktop (Exactamente 3 secciones) -->
+            <nav class="hidden md:flex items-center gap-10">
+                <a href="site_package_index.html" class="text-xs font-medium tracking-[0.25em] uppercase text-neutral-300 hover:text-gold transition-colors">
+                    INICIO
+                </a>
+                <a href="tienda.html" class="text-xs font-semibold tracking-[0.25em] uppercase text-gold border-b border-gold pb-1">
+                    TIENDA
+                </a>
+                <a href="citas.html" class="px-5 py-2.5 text-xs font-semibold tracking-[0.25em] uppercase border border-gold text-gold hover:bg-gold hover:text-black transition-all duration-300">
+                    CITAS
+                </a>
+            </nav>
+
+            <!-- Botón Menú Móvil -->
+            <button id="menu-btn" aria-label="Abrir menú" class="md:hidden text-gold p-2 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-obsidian/95 border-b border-gold-subtle px-6 py-6 space-y-4">
+            <a href="site_package_index.html" class="block text-sm font-medium tracking-[0.25em] uppercase text-neutral-300 hover:text-gold">INICIO</a>
+            <a href="tienda.html" class="block text-sm font-semibold tracking-[0.25em] uppercase text-gold">TIENDA</a>
+            <a href="citas.html" class="block text-sm font-semibold tracking-[0.25em] uppercase text-gold pt-2 border-t border-white/10">CITAS</a>
+        </div>
+    </header>
+
+    <!-- 1. BANNER HERO DE LUJO (MISMO BANNER DEL INDEX) -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Imagen de fondo banner.jpg -->
+        <div class="absolute inset-0 z-0">
+            <img src="assets/img/banner.jpg" alt="LA BARBA.COM Tienda Exclusiva" class="w-full h-full object-cover object-center scale-105 filter brightness-50 contrast-110">
+            <!-- Capas etéreas de oscurecimiento gradual -->
+            <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/55 to-obsidian"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-obsidian/90 via-transparent to-obsidian/80"></div>
+        </div>
+
+        <!-- Contenido Central del Banner -->
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-gold/30 bg-black/40 backdrop-blur-sm mb-8">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                <span class="text-[11px] uppercase tracking-[0.3em] text-gold-light font-medium">Boutique Oficial & Regalos VIP</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.12] text-white mb-6">
+                TIENDA EXCLUSIVA <br>
+                <span class="text-gold-gradient">LA BARBA.COM</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-neutral-300 font-light leading-relaxed mb-10">
+                Lleva el ritual de la alta barbería a tu rutina diaria. Fórmulas de cuidado masculino de élite, fragancias de autor y Gift Cards listas para regalar estilo.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#productos" class="w-full sm:w-auto px-9 py-4 bg-gradient-to-r from-gold-dark via-gold to-gold-light text-black font-bold text-xs tracking-[0.25em] uppercase hover:brightness-110 transition-all shadow-lg shadow-gold/20">
+                    Explorar Productos
+                </a>
+                <a href="site_package_index.html" class="w-full sm:w-auto px-9 py-4 border border-white/25 bg-black/30 backdrop-blur-sm text-white font-medium text-xs tracking-[0.25em] uppercase hover:border-gold hover:text-gold transition-all">
+                    Volver a Inicio
+                </a>
+            </div>
+        </div>
+
+        <!-- Indicador sutil de scroll -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 opacity-60">
+            <span class="text-[10px] tracking-[0.3em] uppercase text-neutral-400">Desliza</span>
+            <div class="w-px h-10 bg-gradient-to-b from-gold to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- 2. CATÁLOGO DE PRODUCTOS DE GROOMING -->
+    <section id="productos" class="relative py-24 sm:py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <!-- Cabecera de Sección -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-semibold tracking-[0.3em] uppercase text-gold block mb-3">Colección Privada</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mb-5">Productos de Autor</h2>
+                <div class="w-24 h-px bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mb-6"></div>
+                
+                <!-- Nota destacada -->
+                <div class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-gold/10 border border-gold/30 text-gold-light text-xs sm:text-sm tracking-wide">
+                    <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    <span>Fórmulas seleccionadas por nuestros maestros barberos. <strong>Stock limitado en tienda</strong>.</span>
+                </div>
+            </div>
+
+            <!-- Grid de 3 Productos Físicos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Producto 1: PACK SHAMPOO + CERA -->
+                <article class="card-luxury rounded-xl overflow-hidden flex flex-col group">
+                    <div class="relative aspect-square overflow-hidden bg-obsidian">
+                        <img src="assets/shampoo cera.jpg" alt="Pack Shampoo + Cera" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0C0C0F] via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 bg-gold text-black font-bold text-[10px] tracking-[0.2em] uppercase rounded-sm">
+                            Cuidado Capilar
+                        </span>
+                        <span class="absolute top-4 right-4 px-3.5 py-1.5 bg-obsidian/90 backdrop-blur-md border border-gold/40 text-gold font-serif font-bold text-sm tracking-wider rounded">
+                            S/ 42.00
+                        </span>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-white mb-3 group-hover:text-gold transition-colors">PACK SHAMPOO + CERA</h3>
+                            <p class="text-sm text-neutral-400 font-light leading-relaxed mb-6">
+                                Dúo esencial para un cabello limpio y estructurado. Shampoo revitalizante de limpieza profunda sin sulfatos junto a nuestra cera moldeadora de fijación flexible y acabado mate natural sin residuos.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/51999999999?text=Hola%20LA%20BARBA.COM,%20deseo%20comprar%20el%20PACK%20SHAMPOO%20%2B%20CERA%20(S/%2042.00)" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-gold hover:text-gold-light transition-colors">
+                            Comprar por WhatsApp <span>&rarr;</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Producto 2: PACK SERUM FACIAL + CONTORNO DE OJOS -->
+                <article class="card-luxury rounded-xl overflow-hidden flex flex-col group">
+                    <div class="relative aspect-square overflow-hidden bg-obsidian">
+                        <img src="assets/serum ojos crema facial.jpg" alt="Pack Serum Facial + Contorno de Ojos" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0C0C0F] via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 bg-gold text-black font-bold text-[10px] tracking-[0.2em] uppercase rounded-sm">
+                            Skincare Pro
+                        </span>
+                        <span class="absolute top-4 right-4 px-3.5 py-1.5 bg-obsidian/90 backdrop-blur-md border border-gold/40 text-gold font-serif font-bold text-sm tracking-wider rounded">
+                            S/ 111.00
+                        </span>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-white mb-3 group-hover:text-gold transition-colors">PACK SERUM FACIAL + CONTORNO DE OJOS</h3>
+                            <p class="text-sm text-neutral-400 font-light leading-relaxed mb-6">
+                                Tratamiento intensivo de alto rendimiento para la piel masculina. Serum facial hidratante de rápida absorción con activos reafirmantes, combinado con contorno de ojos anti-fatiga que atenúa ojeras y líneas de expresión.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/51999999999?text=Hola%20LA%20BARBA.COM,%20deseo%20comprar%20el%20PACK%20SERUM%20FACIAL%20%2B%20CONTORNO%20DE%20OJOS%20(S/%20111.00)" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-gold hover:text-gold-light transition-colors">
+                            Comprar por WhatsApp <span>&rarr;</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Producto 3: PERFUME ULTRA MASCULINO LA BARBA -->
+                <article class="card-luxury rounded-xl overflow-hidden flex flex-col group md:col-span-2 lg:col-span-1">
+                    <div class="relative aspect-square overflow-hidden bg-obsidian">
+                        <img src="assets/perfume.jpg" alt="Perfume Ultra Masculino La Barba" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0C0C0F] via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 bg-gold text-black font-bold text-[10px] tracking-[0.2em] uppercase rounded-sm">
+                            Fragancia de Autor
+                        </span>
+                        <span class="absolute top-4 right-4 px-3.5 py-1.5 bg-obsidian/90 backdrop-blur-md border border-gold/40 text-gold font-serif font-bold text-sm tracking-wider rounded">
+                            S/ 77.00
+                        </span>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-white mb-3 group-hover:text-gold transition-colors">PERFUME ULTRA MASCULINO LA BARBA</h3>
+                            <p class="text-sm text-neutral-400 font-light leading-relaxed mb-6">
+                                Nuestra esencia insignia en frasco de lujo. Acordes intensos de cedro ahumado, ámbar oscuro, pimienta negra y un fondo cálido de cuero noble de alta fijación para dejar huella en cada ocasión.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/51999999999?text=Hola%20LA%20BARBA.COM,%20deseo%20comprar%20el%20PERFUME%20ULTRA%20MASCULINO%20LA%20BARBA%20(S/%2077.00)" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-gold hover:text-gold-light transition-colors">
+                            Comprar por WhatsApp <span>&rarr;</span>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. GIFT CARDS VIP (EXPERIENCIAS PARA REGALAR) -->
+    <section id="giftcards" class="relative py-20 px-6 border-y border-gold-subtle bg-gradient-to-b from-charcoal/60 via-obsidian to-charcoal/60">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-14">
+                <span class="text-xs font-semibold tracking-[0.3em] uppercase text-gold block mb-3">Experiencias para Regalar</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Gift Cards VIP</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                <!-- Gift Card 1: GIFT CARD DE CORTE + ESTILADO BARBA -->
+                <article class="card-luxury relative rounded-2xl overflow-hidden group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-72 sm:h-80 overflow-hidden bg-obsidian">
+                            <img src="assets/GIFT CORTE.jpg" alt="Gift Card de Corte + Estilado Barba" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0C0C0F] via-transparent to-transparent"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.25em] bg-gold text-black rounded-sm">
+                                Gift Card Clásica
+                            </span>
+                            <span class="absolute top-4 right-4 px-3.5 py-1.5 bg-obsidian/90 backdrop-blur-md border border-gold/40 font-serif text-base sm:text-lg font-bold text-gold rounded">
+                                S/ 50.00
+                            </span>
+                        </div>
+
+                        <div class="p-8 pb-0">
+                            <h3 class="font-serif text-2xl font-bold text-white mb-3 group-hover:text-gold transition-colors">GIFT CARD DE CORTE + ESTILADO BARBA</h3>
+                            <p class="text-sm text-neutral-300 font-light leading-relaxed mb-7">
+                                Obsequia una sesión completa de distinción. Incluye asesoría visagista, corte de precisión a tijera y máquina, ritual de barba con toalla caliente, aceites esenciales, lavado revitalizante y peinado final. Disponible en formato digital inmediato o tarjeta física dorada.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-8 pb-8">
+                        <a href="https://wa.me/51999999999?text=Hola%20LA%20BARBA.COM,%20deseo%20adquirir%20la%20GIFT%20CARD%20DE%20CORTE%20%2B%20ESTILADO%20BARBA%20(S/%2050)" target="_blank" rel="noopener noreferrer" class="inline-block w-full sm:w-auto text-center px-7 py-3.5 border border-gold text-gold text-xs font-bold tracking-[0.2em] uppercase hover:bg-gold hover:text-black transition-all">
+                            Adquirir Gift Card
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Gift Card 2: GIFT CARD DE TRATAMIENTO FACIAL + ESTILADO BARBA -->
+                <article class="card-luxury relative rounded-2xl overflow-hidden group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-72 sm:h-80 overflow-hidden bg-obsidian">
+                            <img src="assets/GIFT FACIAL.jpg" alt="Gift Card de Tratamiento Facial + Estilado Barba" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0C0C0F] via-transparent to-transparent"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.25em] bg-gold text-black rounded-sm">
+                                Gift Card Premium
+                            </span>
+                            <span class="absolute top-4 right-4 px-3.5 py-1.5 bg-obsidian/90 backdrop-blur-md border border-gold/40 font-serif text-base sm:text-lg font-bold text-gold rounded">
+                                S/ 99.00
+                            </span>
+                        </div>
+
+                        <div class="p-8 pb-0">
+                            <h3 class="font-serif text-2xl font-bold text-white mb-3 group-hover:text-gold transition-colors">GIFT CARD DE TRATAMIENTO FACIAL + ESTILADO BARBA</h3>
+                            <p class="text-sm text-neutral-300 font-light leading-relaxed mb-7">
+                                El regalo definitivo de bienestar masculino. Combina limpieza facial profunda con vaporización, exfoliación y mascarilla purificante, junto al ritual completo de estilado de barba con toalla caliente, navaja y bálsamo hidratante. Presentación de lujo lista para entregar.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-8 pb-8">
+                        <a href="https://wa.me/51999999999?text=Hola%20LA%20BARBA.COM,%20deseo%20adquirir%20la%20GIFT%20CARD%20DE%20TRATAMIENTO%20FACIAL%20%2B%20ESTILADO%20BARBA%20(S/%2099)" target="_blank" rel="noopener noreferrer" class="inline-block w-full sm:w-auto text-center px-7 py-3.5 border border-gold text-gold text-xs font-bold tracking-[0.2em] uppercase hover:bg-gold hover:text-black transition-all">
+                            Adquirir Gift Card
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SECCIÓN DE GARANTÍAS DE COMPRA Y ENLACE AL INDEX -->
+    <section class="relative py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-semibold tracking-[0.3em] uppercase text-gold block mb-3">Respaldo LA BARBA.COM</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Beneficios de Nuestra Boutique</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
+                <div class="p-7 rounded-xl border border-white/10 bg-charcoal/50 hover:border-gold/40 transition-colors">
+                    <div class="w-12 h-12 rounded-lg bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-white mb-2">Calidad Certificada</h3>
+                    <p class="text-sm text-neutral-400 font-light leading-relaxed">
+                        Cada producto ha sido probado en nuestro salón con ingredientes de alta gama capilar y dermatológica.
+                    </p>
+                </div>
+
+                <div class="p-7 rounded-xl border border-white/10 bg-charcoal/50 hover:border-gold/40 transition-colors">
+                    <div class="w-12 h-12 rounded-lg bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-white mb-2">Empaque de Regalo</h3>
+                    <p class="text-sm text-neutral-400 font-light leading-relaxed">
+                        Nuestras Gift Cards y packs incluyen presentación de lujo en negro y dorado sin costo adicional.
+                    </p>
+                </div>
+
+                <div class="p-7 rounded-xl border border-white/10 bg-charcoal/50 hover:border-gold/40 transition-colors">
+                    <div class="w-12 h-12 rounded-lg bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-white mb-2">Entrega Rápida</h3>
+                    <p class="text-sm text-neutral-400 font-light leading-relaxed">
+                        Recibe tus productos a domicilio el mismo día o recógelos directamente al momento de tu cita.
+                    </p>
+                </div>
+
+                <div class="p-7 rounded-xl border border-white/10 bg-charcoal/50 hover:border-gold/40 transition-colors">
+                    <div class="w-12 h-12 rounded-lg bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-white mb-2">Asesoría Directa</h3>
+                    <p class="text-sm text-neutral-400 font-light leading-relaxed">
+                        Te orientamos por WhatsApp para elegir el pack ideal según tu tipo de cabello, barba o piel.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Botón de regreso a la página principal -->
+            <div class="text-center">
+                <a href="site_package_index.html" class="inline-flex items-center gap-3 px-8 py-4 border border-gold/50 text-gold text-xs font-bold tracking-[0.25em] uppercase hover:bg-gold hover:text-black transition-all">
+                    <span>&larr;</span> Volver a la Página Principal
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FOOTER EN FONDO NEGRO PURO -->
+    <footer class="bg-black border-t border-gold/20 py-10 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto flex flex-col items-center justify-center text-center gap-4">
+            <a href="site_package_index.html" class="font-serif text-lg font-bold tracking-[0.25em] text-white hover:text-gold transition-colors">
+                LA BARBA<span class="text-gold">.COM</span>
+            </a>
+            <p class="text-xs tracking-[0.25em] uppercase text-neutral-400 font-medium">
+                DISEÑADO POR EFRA EXTRA POWER © 2026
+            </p>
+        </div>
+    </footer>
+
+    <!-- LOGO DE WHATSAPP EN DORADO FLOTANTE -->
+    <a href="https://wa.me/51999999999?text=Hola%20LA%20BARBA.COM,%20quiero%20consultar%20por%20productos%20de%20la%20tienda" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Contactar por WhatsApp"
+       class="whatsapp-float fixed bottom-6 right-6 z-50 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-gold-light via-gold to-gold-dark text-black flex items-center justify-center shadow-2xl hover:scale-110 transition-transform duration-300 group">
+        <!-- Tooltip sutil al pasar el cursor -->
+        <span class="hidden sm:block absolute right-20 px-3.5 py-1.5 rounded bg-obsidian/95 border border-gold/40 text-gold text-xs font-semibold tracking-wider uppercase whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+            Comprar por WhatsApp
+        </span>
+        <svg class="w-7 h-7 sm:w-8 sm:h-8 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+        </svg>
+    </a>
+
+    <!-- Script para menú móvil -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
