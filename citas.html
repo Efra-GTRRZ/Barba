@@ -103,7 +103,7 @@
     <header class="fixed top-0 left-0 right-0 z-50 bg-obsidian/80 backdrop-blur-md border-b border-gold-subtle">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
             <!-- Logo enlazado a la página principal -->
-            <a href="site_package_index.html" class="flex items-center gap-3 group">
+            <a href="index.html" class="flex items-center gap-3 group">
                 <div class="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-black transition-colors duration-300">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"/>
@@ -116,7 +116,7 @@
 
             <!-- Menú Desktop (Exactamente 3 secciones) -->
             <nav class="hidden md:flex items-center gap-10">
-                <a href="site_package_index.html" class="text-xs font-medium tracking-[0.25em] uppercase text-neutral-300 hover:text-gold transition-colors">
+                <a href="index.html" class="text-xs font-medium tracking-[0.25em] uppercase text-neutral-300 hover:text-gold transition-colors">
                     INICIO
                 </a>
                 <a href="tienda.html" class="text-xs font-medium tracking-[0.25em] uppercase text-neutral-300 hover:text-gold transition-colors">
@@ -125,7 +125,8 @@
                 <a href="citas.html" class="px-5 py-2.5 text-xs font-semibold tracking-[0.25em] uppercase bg-gold text-black border border-gold transition-all duration-300">
                     CITAS
                 </a>
-            </nav>
+            <a href="carrito.html" class="text-xs font-bold tracking-wider uppercase text-gold hover:text-gold-light">Carrito (<span data-cart-count>0</span>)</a>
+</nav>
 
             <!-- Botón Menú Móvil -->
             <button id="menu-btn" aria-label="Abrir menú" class="md:hidden text-gold p-2 focus:outline-none">
@@ -137,17 +138,17 @@
 
         <!-- Menú Desplegable Móvil -->
         <div id="mobile-menu" class="hidden md:hidden bg-obsidian/95 border-b border-gold-subtle px-6 py-6 space-y-4">
-            <a href="site_package_index.html" class="block text-sm font-medium tracking-[0.25em] uppercase text-neutral-300 hover:text-gold">INICIO</a>
+            <a href="index.html" class="block text-sm font-medium tracking-[0.25em] uppercase text-neutral-300 hover:text-gold">INICIO</a>
             <a href="tienda.html" class="block text-sm font-medium tracking-[0.25em] uppercase text-neutral-300 hover:text-gold">TIENDA</a>
             <a href="citas.html" class="block text-sm font-semibold tracking-[0.25em] uppercase text-gold pt-2 border-t border-white/10">CITAS</a>
-        </div>
+        <a href="carrito.html" class="block text-sm font-bold tracking-wider uppercase text-gold hover:text-gold-light">Carrito (<span data-cart-count>0</span>)</a></div>
     </header>
 
     <!-- 1. BANNER HERO DE LUJO (MISMO BANNER DEL INDEX) -->
     <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
         <!-- Imagen de fondo banner.jpg -->
         <div class="absolute inset-0 z-0">
-            <img src="assets/img/banner.jpg" alt="LA BARBA.COM Reserva de Citas" class="w-full h-full object-cover object-center scale-105 filter brightness-50 contrast-110">
+            <img fetchpriority="high" src="assets/img/banner.webp" alt="LA BARBA.COM Reserva de Citas" class="w-full h-full object-cover object-center scale-105 filter brightness-50 contrast-110">
             <!-- Capas etéreas de oscurecimiento gradual -->
             <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/55 to-obsidian"></div>
             <div class="absolute inset-0 bg-gradient-to-r from-obsidian/90 via-transparent to-obsidian/80"></div>
@@ -208,9 +209,7 @@
                     <div>
                         <div class="flex items-center justify-between gap-4 mb-6">
                             <div class="flex items-center gap-4">
-                                <div class="w-16 h-16 rounded-full border border-gold/60 bg-gradient-to-br from-[#1C1C24] to-[#0A0A0D] flex items-center justify-center shrink-0 shadow-lg shadow-gold/10">
-                                    <span class="font-serif text-2xl font-bold text-gold-gradient">P</span>
-                                </div>
+                                <img src="assets/profiles/pavlo.webp" alt="PAVLO" width="112" height="112" loading="lazy" decoding="async" class="w-20 h-20 sm:w-28 sm:h-28 rounded-full object-cover border border-gold/60 shrink-0 shadow-lg shadow-gold/10">
                                 <div>
                                     <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-gold block mb-1">Master Barber</span>
                                     <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white group-hover:text-gold transition-colors">PAVLO</h3>
@@ -245,9 +244,7 @@
                     <div>
                         <div class="flex items-center justify-between gap-4 mb-6">
                             <div class="flex items-center gap-4">
-                                <div class="w-16 h-16 rounded-full border border-gold/60 bg-gradient-to-br from-[#1C1C24] to-[#0A0A0D] flex items-center justify-center shrink-0 shadow-lg shadow-gold/10">
-                                    <span class="font-serif text-2xl font-bold text-gold-gradient">R</span>
-                                </div>
+                                <img src="assets/profiles/renzzo.webp" alt="RENZZO" width="112" height="112" loading="lazy" decoding="async" class="w-20 h-20 sm:w-28 sm:h-28 rounded-full object-cover border border-gold/60 shrink-0 shadow-lg shadow-gold/10">
                                 <div>
                                     <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-gold block mb-1">Fade & Design Specialist</span>
                                     <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white group-hover:text-gold transition-colors">RENZZO</h3>
@@ -282,9 +279,7 @@
                     <div>
                         <div class="flex items-center justify-between gap-4 mb-6">
                             <div class="flex items-center gap-4">
-                                <div class="w-16 h-16 rounded-full border border-gold/60 bg-gradient-to-br from-[#1C1C24] to-[#0A0A0D] flex items-center justify-center shrink-0 shadow-lg shadow-gold/10">
-                                    <span class="font-serif text-xl font-bold text-gold-gradient">EG</span>
-                                </div>
+                                <img src="assets/profiles/el-gato.webp" alt="EL GATO" width="112" height="112" loading="lazy" decoding="async" class="w-20 h-20 sm:w-28 sm:h-28 rounded-full object-cover border border-gold/60 shrink-0 shadow-lg shadow-gold/10">
                                 <div>
                                     <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-gold block mb-1">Beard & Shave Artist</span>
                                     <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white group-hover:text-gold transition-colors">EL GATO</h3>
@@ -319,9 +314,7 @@
                     <div>
                         <div class="flex items-center justify-between gap-4 mb-6">
                             <div class="flex items-center gap-4">
-                                <div class="w-16 h-16 rounded-full border border-gold/60 bg-gradient-to-br from-[#1C1C24] to-[#0A0A0D] flex items-center justify-center shrink-0 shadow-lg shadow-gold/10">
-                                    <span class="font-serif text-xl font-bold text-gold-gradient">MJ</span>
-                                </div>
+                                <img src="assets/profiles/mariajuana.webp" alt="MARIAJUANA" width="112" height="112" loading="lazy" decoding="async" class="w-20 h-20 sm:w-28 sm:h-28 rounded-full object-cover border border-gold/60 shrink-0 shadow-lg shadow-gold/10">
                                 <div>
                                     <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-gold block mb-1">Color & Styling Expert</span>
                                     <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white group-hover:text-gold transition-colors">MARIAJUANA</h3>
@@ -395,7 +388,7 @@
                         <a href="https://www.google.com/maps/search/?api=1&query=La+Curva+de+Chorrillos,+Lima,+Peru" target="_blank" rel="noopener noreferrer" class="w-full text-center px-6 py-3.5 bg-gradient-to-r from-gold-dark via-gold to-gold-light text-black text-xs font-bold tracking-[0.2em] uppercase hover:brightness-110 transition-all">
                             Abrir en Google Maps
                         </a>
-                        <a href="site_package_index.html" class="w-full text-center px-6 py-3.5 border border-gold/50 text-gold text-xs font-bold tracking-[0.2em] uppercase hover:bg-gold hover:text-black transition-all">
+                        <a href="index.html" class="w-full text-center px-6 py-3.5 border border-gold/50 text-gold text-xs font-bold tracking-[0.2em] uppercase hover:bg-gold hover:text-black transition-all">
                             &larr; Volver a Inicio
                         </a>
                     </div>
@@ -419,7 +412,7 @@
     <!-- 4. FOOTER EN FONDO NEGRO PURO -->
     <footer class="bg-black border-t border-gold/20 py-10 px-6 relative z-10">
         <div class="max-w-7xl mx-auto flex flex-col items-center justify-center text-center gap-4">
-            <a href="site_package_index.html" class="font-serif text-lg font-bold tracking-[0.25em] text-white hover:text-gold transition-colors">
+            <a href="index.html" class="font-serif text-lg font-bold tracking-[0.25em] text-white hover:text-gold transition-colors">
                 LA BARBA<span class="text-gold">.COM</span>
             </a>
             <p class="text-xs tracking-[0.25em] uppercase text-neutral-400 font-medium">
@@ -452,5 +445,6 @@
             mobileMenu.classList.toggle('hidden');
         });
     </script>
+<script src="assets/cart.js" defer></script>
 </body>
 </html>

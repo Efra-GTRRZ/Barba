@@ -103,7 +103,7 @@
     <header class="fixed top-0 left-0 right-0 z-50 bg-obsidian/80 backdrop-blur-md border-b border-gold-subtle">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
             <!-- Logo enlazado a la página principal -->
-            <a href="site_package_index.html" class="flex items-center gap-3 group">
+            <a href="index.html" class="flex items-center gap-3 group">
                 <div class="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-black transition-colors duration-300">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"/>
@@ -116,7 +116,7 @@
 
             <!-- Menú Desktop (Exactamente 3 secciones) -->
             <nav class="hidden md:flex items-center gap-10">
-                <a href="site_package_index.html" class="text-xs font-medium tracking-[0.25em] uppercase text-neutral-300 hover:text-gold transition-colors">
+                <a href="index.html" class="text-xs font-medium tracking-[0.25em] uppercase text-neutral-300 hover:text-gold transition-colors">
                     INICIO
                 </a>
                 <a href="tienda.html" class="text-xs font-semibold tracking-[0.25em] uppercase text-gold border-b border-gold pb-1">
@@ -125,7 +125,8 @@
                 <a href="citas.html" class="px-5 py-2.5 text-xs font-semibold tracking-[0.25em] uppercase border border-gold text-gold hover:bg-gold hover:text-black transition-all duration-300">
                     CITAS
                 </a>
-            </nav>
+            <a href="carrito.html" class="text-xs font-bold tracking-wider uppercase text-gold hover:text-gold-light">Carrito (<span data-cart-count>0</span>)</a>
+</nav>
 
             <!-- Botón Menú Móvil -->
             <button id="menu-btn" aria-label="Abrir menú" class="md:hidden text-gold p-2 focus:outline-none">
@@ -137,17 +138,17 @@
 
         <!-- Menú Desplegable Móvil -->
         <div id="mobile-menu" class="hidden md:hidden bg-obsidian/95 border-b border-gold-subtle px-6 py-6 space-y-4">
-            <a href="site_package_index.html" class="block text-sm font-medium tracking-[0.25em] uppercase text-neutral-300 hover:text-gold">INICIO</a>
+            <a href="index.html" class="block text-sm font-medium tracking-[0.25em] uppercase text-neutral-300 hover:text-gold">INICIO</a>
             <a href="tienda.html" class="block text-sm font-semibold tracking-[0.25em] uppercase text-gold">TIENDA</a>
             <a href="citas.html" class="block text-sm font-semibold tracking-[0.25em] uppercase text-gold pt-2 border-t border-white/10">CITAS</a>
-        </div>
-    </header>
+        <a href="carrito.html" class="block text-sm font-bold tracking-wider uppercase text-gold hover:text-gold-light">Carrito (<span data-cart-count>0</span>)</a></div>
+    </header><div data-cart-message role="status" aria-live="polite" class="fixed bottom-6 left-4 z-50 text-gold bg-obsidian rounded px-3 py-2 text-sm"></div>
 
     <!-- 1. BANNER HERO DE LUJO (MISMO BANNER DEL INDEX) -->
     <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
         <!-- Imagen de fondo banner.jpg -->
         <div class="absolute inset-0 z-0">
-            <img src="assets/img/banner.jpg" alt="LA BARBA.COM Tienda Exclusiva" class="w-full h-full object-cover object-center scale-105 filter brightness-50 contrast-110">
+            <img fetchpriority="high" src="assets/img/banner.webp" alt="LA BARBA.COM Tienda Exclusiva" class="w-full h-full object-cover object-center scale-105 filter brightness-50 contrast-110">
             <!-- Capas etéreas de oscurecimiento gradual -->
             <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/55 to-obsidian"></div>
             <div class="absolute inset-0 bg-gradient-to-r from-obsidian/90 via-transparent to-obsidian/80"></div>
@@ -173,7 +174,7 @@
                 <a href="#productos" class="w-full sm:w-auto px-9 py-4 bg-gradient-to-r from-gold-dark via-gold to-gold-light text-black font-bold text-xs tracking-[0.25em] uppercase hover:brightness-110 transition-all shadow-lg shadow-gold/20">
                     Explorar Productos
                 </a>
-                <a href="site_package_index.html" class="w-full sm:w-auto px-9 py-4 border border-white/25 bg-black/30 backdrop-blur-sm text-white font-medium text-xs tracking-[0.25em] uppercase hover:border-gold hover:text-gold transition-all">
+                <a href="index.html" class="w-full sm:w-auto px-9 py-4 border border-white/25 bg-black/30 backdrop-blur-sm text-white font-medium text-xs tracking-[0.25em] uppercase hover:border-gold hover:text-gold transition-all">
                     Volver a Inicio
                 </a>
             </div>
@@ -210,7 +211,7 @@
                 <!-- Producto 1: PACK SHAMPOO + CERA -->
                 <article class="card-luxury rounded-xl overflow-hidden flex flex-col group">
                     <div class="relative aspect-square overflow-hidden bg-obsidian">
-                        <img src="assets/shampoo cera.jpg" alt="Pack Shampoo + Cera" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                        <img loading="lazy" decoding="async" src="assets/shampoo-cera.webp" alt="Pack Shampoo + Cera" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
                         <div class="absolute inset-0 bg-gradient-to-t from-[#0C0C0F] via-transparent to-transparent"></div>
                         <span class="absolute top-4 left-4 px-3 py-1 bg-gold text-black font-bold text-[10px] tracking-[0.2em] uppercase rounded-sm">
                             Cuidado Capilar
@@ -226,7 +227,8 @@
                                 Dúo esencial para un cabello limpio y estructurado. Shampoo revitalizante de limpieza profunda sin sulfatos junto a nuestra cera moldeadora de fijación flexible y acabado mate natural sin residuos.
                             </p>
                         </div>
-                        <a href="https://wa.me/51999999999?text=Hola%20LA%20BARBA.COM,%20deseo%20comprar%20el%20PACK%20SHAMPOO%20%2B%20CERA%20(S/%2042.00)" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-gold hover:text-gold-light transition-colors">
+                        <button type="button" data-add="p1" class="w-full mb-3 px-4 py-3 bg-gold text-black font-bold text-xs uppercase tracking-wider hover:bg-gold-light">Añadir al carrito +</button>
+<a href="https://wa.me/51999999999?text=Hola%20LA%20BARBA.COM,%20deseo%20comprar%20el%20PACK%20SHAMPOO%20%2B%20CERA%20(S/%2042.00)" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-gold hover:text-gold-light transition-colors">
                             Comprar por WhatsApp <span>&rarr;</span>
                         </a>
                     </div>
@@ -235,7 +237,7 @@
                 <!-- Producto 2: PACK SERUM FACIAL + CONTORNO DE OJOS -->
                 <article class="card-luxury rounded-xl overflow-hidden flex flex-col group">
                     <div class="relative aspect-square overflow-hidden bg-obsidian">
-                        <img src="assets/serum ojos crema facial.jpg" alt="Pack Serum Facial + Contorno de Ojos" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                        <img loading="lazy" decoding="async" src="assets/serum-ojos-crema-facial.webp" alt="Pack Serum Facial + Contorno de Ojos" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
                         <div class="absolute inset-0 bg-gradient-to-t from-[#0C0C0F] via-transparent to-transparent"></div>
                         <span class="absolute top-4 left-4 px-3 py-1 bg-gold text-black font-bold text-[10px] tracking-[0.2em] uppercase rounded-sm">
                             Skincare Pro
@@ -251,7 +253,8 @@
                                 Tratamiento intensivo de alto rendimiento para la piel masculina. Serum facial hidratante de rápida absorción con activos reafirmantes, combinado con contorno de ojos anti-fatiga que atenúa ojeras y líneas de expresión.
                             </p>
                         </div>
-                        <a href="https://wa.me/51999999999?text=Hola%20LA%20BARBA.COM,%20deseo%20comprar%20el%20PACK%20SERUM%20FACIAL%20%2B%20CONTORNO%20DE%20OJOS%20(S/%20111.00)" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-gold hover:text-gold-light transition-colors">
+                        <button type="button" data-add="p2" class="w-full mb-3 px-4 py-3 bg-gold text-black font-bold text-xs uppercase tracking-wider hover:bg-gold-light">Añadir al carrito +</button>
+<a href="https://wa.me/51999999999?text=Hola%20LA%20BARBA.COM,%20deseo%20comprar%20el%20PACK%20SERUM%20FACIAL%20%2B%20CONTORNO%20DE%20OJOS%20(S/%20111.00)" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-gold hover:text-gold-light transition-colors">
                             Comprar por WhatsApp <span>&rarr;</span>
                         </a>
                     </div>
@@ -260,7 +263,7 @@
                 <!-- Producto 3: PERFUME ULTRA MASCULINO LA BARBA -->
                 <article class="card-luxury rounded-xl overflow-hidden flex flex-col group md:col-span-2 lg:col-span-1">
                     <div class="relative aspect-square overflow-hidden bg-obsidian">
-                        <img src="assets/perfume.jpg" alt="Perfume Ultra Masculino La Barba" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                        <img loading="lazy" decoding="async" src="assets/perfume.webp" alt="Perfume Ultra Masculino La Barba" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
                         <div class="absolute inset-0 bg-gradient-to-t from-[#0C0C0F] via-transparent to-transparent"></div>
                         <span class="absolute top-4 left-4 px-3 py-1 bg-gold text-black font-bold text-[10px] tracking-[0.2em] uppercase rounded-sm">
                             Fragancia de Autor
@@ -276,7 +279,8 @@
                                 Nuestra esencia insignia en frasco de lujo. Acordes intensos de cedro ahumado, ámbar oscuro, pimienta negra y un fondo cálido de cuero noble de alta fijación para dejar huella en cada ocasión.
                             </p>
                         </div>
-                        <a href="https://wa.me/51999999999?text=Hola%20LA%20BARBA.COM,%20deseo%20comprar%20el%20PERFUME%20ULTRA%20MASCULINO%20LA%20BARBA%20(S/%2077.00)" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-gold hover:text-gold-light transition-colors">
+                        <button type="button" data-add="p3" class="w-full mb-3 px-4 py-3 bg-gold text-black font-bold text-xs uppercase tracking-wider hover:bg-gold-light">Añadir al carrito +</button>
+<a href="https://wa.me/51999999999?text=Hola%20LA%20BARBA.COM,%20deseo%20comprar%20el%20PERFUME%20ULTRA%20MASCULINO%20LA%20BARBA%20(S/%2077.00)" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-gold hover:text-gold-light transition-colors">
                             Comprar por WhatsApp <span>&rarr;</span>
                         </a>
                     </div>
@@ -300,7 +304,7 @@
                 <article class="card-luxury relative rounded-2xl overflow-hidden group flex flex-col justify-between">
                     <div>
                         <div class="relative h-72 sm:h-80 overflow-hidden bg-obsidian">
-                            <img src="assets/GIFT CORTE.jpg" alt="Gift Card de Corte + Estilado Barba" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                            <img loading="lazy" decoding="async" src="assets/gift-corte.webp" alt="Gift Card de Corte + Estilado Barba" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
                             <div class="absolute inset-0 bg-gradient-to-t from-[#0C0C0F] via-transparent to-transparent"></div>
                             <span class="absolute top-4 left-4 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.25em] bg-gold text-black rounded-sm">
                                 Gift Card Clásica
@@ -319,7 +323,8 @@
                     </div>
 
                     <div class="px-8 pb-8">
-                        <a href="https://wa.me/51999999999?text=Hola%20LA%20BARBA.COM,%20deseo%20adquirir%20la%20GIFT%20CARD%20DE%20CORTE%20%2B%20ESTILADO%20BARBA%20(S/%2050)" target="_blank" rel="noopener noreferrer" class="inline-block w-full sm:w-auto text-center px-7 py-3.5 border border-gold text-gold text-xs font-bold tracking-[0.2em] uppercase hover:bg-gold hover:text-black transition-all">
+                        <button type="button" data-add="p4" class="w-full mb-3 px-4 py-3 bg-gold text-black font-bold text-xs uppercase tracking-wider hover:bg-gold-light">Añadir al carrito +</button>
+<a href="https://wa.me/51999999999?text=Hola%20LA%20BARBA.COM,%20deseo%20adquirir%20la%20GIFT%20CARD%20DE%20CORTE%20%2B%20ESTILADO%20BARBA%20(S/%2050)" target="_blank" rel="noopener noreferrer" class="inline-block w-full sm:w-auto text-center px-7 py-3.5 border border-gold text-gold text-xs font-bold tracking-[0.2em] uppercase hover:bg-gold hover:text-black transition-all">
                             Adquirir Gift Card
                         </a>
                     </div>
@@ -329,7 +334,7 @@
                 <article class="card-luxury relative rounded-2xl overflow-hidden group flex flex-col justify-between">
                     <div>
                         <div class="relative h-72 sm:h-80 overflow-hidden bg-obsidian">
-                            <img src="assets/GIFT FACIAL.jpg" alt="Gift Card de Tratamiento Facial + Estilado Barba" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                            <img loading="lazy" decoding="async" src="assets/gift-facial.webp" alt="Gift Card de Tratamiento Facial + Estilado Barba" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
                             <div class="absolute inset-0 bg-gradient-to-t from-[#0C0C0F] via-transparent to-transparent"></div>
                             <span class="absolute top-4 left-4 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.25em] bg-gold text-black rounded-sm">
                                 Gift Card Premium
@@ -348,7 +353,8 @@
                     </div>
 
                     <div class="px-8 pb-8">
-                        <a href="https://wa.me/51999999999?text=Hola%20LA%20BARBA.COM,%20deseo%20adquirir%20la%20GIFT%20CARD%20DE%20TRATAMIENTO%20FACIAL%20%2B%20ESTILADO%20BARBA%20(S/%2099)" target="_blank" rel="noopener noreferrer" class="inline-block w-full sm:w-auto text-center px-7 py-3.5 border border-gold text-gold text-xs font-bold tracking-[0.2em] uppercase hover:bg-gold hover:text-black transition-all">
+                        <button type="button" data-add="p5" class="w-full mb-3 px-4 py-3 bg-gold text-black font-bold text-xs uppercase tracking-wider hover:bg-gold-light">Añadir al carrito +</button>
+<a href="https://wa.me/51999999999?text=Hola%20LA%20BARBA.COM,%20deseo%20adquirir%20la%20GIFT%20CARD%20DE%20TRATAMIENTO%20FACIAL%20%2B%20ESTILADO%20BARBA%20(S/%2099)" target="_blank" rel="noopener noreferrer" class="inline-block w-full sm:w-auto text-center px-7 py-3.5 border border-gold text-gold text-xs font-bold tracking-[0.2em] uppercase hover:bg-gold hover:text-black transition-all">
                             Adquirir Gift Card
                         </a>
                     </div>
@@ -418,7 +424,7 @@
 
             <!-- Botón de regreso a la página principal -->
             <div class="text-center">
-                <a href="site_package_index.html" class="inline-flex items-center gap-3 px-8 py-4 border border-gold/50 text-gold text-xs font-bold tracking-[0.25em] uppercase hover:bg-gold hover:text-black transition-all">
+                <a href="index.html" class="inline-flex items-center gap-3 px-8 py-4 border border-gold/50 text-gold text-xs font-bold tracking-[0.25em] uppercase hover:bg-gold hover:text-black transition-all">
                     <span>&larr;</span> Volver a la Página Principal
                 </a>
             </div>
@@ -428,7 +434,7 @@
     <!-- 5. FOOTER EN FONDO NEGRO PURO -->
     <footer class="bg-black border-t border-gold/20 py-10 px-6 relative z-10">
         <div class="max-w-7xl mx-auto flex flex-col items-center justify-center text-center gap-4">
-            <a href="site_package_index.html" class="font-serif text-lg font-bold tracking-[0.25em] text-white hover:text-gold transition-colors">
+            <a href="index.html" class="font-serif text-lg font-bold tracking-[0.25em] text-white hover:text-gold transition-colors">
                 LA BARBA<span class="text-gold">.COM</span>
             </a>
             <p class="text-xs tracking-[0.25em] uppercase text-neutral-400 font-medium">
@@ -461,5 +467,6 @@
             mobileMenu.classList.toggle('hidden');
         });
     </script>
+<script src="assets/cart.js" defer></script>
 </body>
 </html>
